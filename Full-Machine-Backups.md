@@ -28,6 +28,12 @@ Things to know:
 - A new PC may need storage or network drivers added to the key.
 - After the first start, turn BitLocker back on, extend the last volume if the disk is larger, and expect Windows to ask for reactivation on new hardware.
 - Restoring takes roughly one hour per 400 GB at 1 Gb/s.
-- The recovery tool has not yet been tested on real hardware. Try it in a virtual machine or on a spare disk first.
+- The recovery tool has been tested by the author with the release ISO. Hardware varies, so try a first recovery on a spare disk or in a virtual machine before you depend on it.
 
-The tool that builds the key (it needs the Windows ADK and its Windows PE add-on) is not part of the downloads at this time.
+### Making the key
+Each release includes `BearBackup-Recovery-<version>.iso`, a generic Windows PE image that contains no server address and no key. Nothing needs to be installed except [Rufus](https://rufus.ie):
+1. In Rufus, select the ISO, choose partition scheme **MBR** and file system **FAT32**, then start. This erases the USB key.
+2. On the key, create `\BearBackup\recovery.json` with your `ServerUrl` and `EnrollmentKey`. You can also skip this: the tool asks for them at start and saves them on the key.
+3. Network or storage drivers that Windows PE lacks go in `\BearBackup\Drivers\WinPE` on the key.
+
+Balena Etcher does not work for this: it writes the image read-only and the key does not start on UEFI PCs. The ISO uses a US keyboard layout. For another layout, or drivers built into the image, build the key with `Build-RecoveryMedia.ps1` (it needs the Windows ADK and its Windows PE add-on); see the repository README.
