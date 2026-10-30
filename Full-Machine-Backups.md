@@ -1,0 +1,33 @@
+# Full machine backups
+
+A **Full machine** plan makes an image of every internal disk of the PC, so the whole computer (Windows, programs, settings, files) can be rebuilt on the same PC with a new disk, or on another PC.
+
+## What the agent does
+1. Reads the disk layout and takes a **VSS snapshot** of every NTFS volume that has a drive letter, so the PC can be used during the backup.
+2. Sends each internal disk to the server: the partition table and boot area, the EFI and recovery partitions as they are, and only the **used clusters** of the NTFS volumes. Empty blocks are not sent.
+3. The server writes one VHDX per disk and, before accepting the backup, opens every image like a mounted drive to check it. A backup that fails this check is rejected.
+
+Result on the server: `backups/<HOST NAME>/<date>_v<n>_machine/` with `disk0.vhdx`, `disk1.vhdx`... Each image can be mounted on Windows to copy files out, or attached to a Hyper-V VM to test.
+
+## Limits
+- Every run is a full image of the used space (no incremental): set **Copies to keep** according to your disk space.
+- Supported: internal GPT or MBR disks with 512-byte sectors. Skipped, and reported in the job message: USB disks, Storage Spaces, dynamic disks and 4K-native disks.
+- Non-NTFS partitions, the EFI partition and recovery partitions are copied as they are, without a snapshot: fine when quiet, only crash-consistent when busy.
+- **BitLocker** volumes are captured decrypted. A restored disk is not BitLocker-protected until you turn it on again.
+- The snapshots of several volumes are taken one after the other, not at the same instant.
+
+## Getting single files back
+On the **Restore** page, **Browse / restore files** on a full machine backup opens the volumes (`C:`, ...) read from the images. Tick files or folders and restore them to a running PC. Hidden and system items are listed. Links, cloud placeholders, permissions and empty folders are not restored.
+
+## Recovering a whole PC (USB key)
+A bootable Windows PE USB key restores a full machine backup onto a PC: the same PC with a new disk, or another PC. You start the PC from the key, choose the backup and a target disk for each backed-up disk, and type `ERASE` to confirm. The key then streams the images back, adapts the partition table to the target disk, and rebuilds the boot files.
+
+Things to know:
+- The target disk is **erased completely**.
+- Start the PC in the same firmware mode as the original: UEFI for GPT disks, legacy for MBR disks.
+- A new PC may need storage or network drivers added to the key.
+- After the first start, turn BitLocker back on, extend the last volume if the disk is larger, and expect Windows to ask for reactivation on new hardware.
+- Restoring takes roughly one hour per 400 GB at 1 Gb/s.
+- The recovery tool has not yet been tested on real hardware. Try it in a virtual machine or on a spare disk first.
+
+The tool that builds the key (it needs the Windows ADK and its Windows PE add-on) is not part of the downloads at this time.
