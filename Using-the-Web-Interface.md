@@ -8,6 +8,8 @@ Devices online, number of plans, jobs queued and running, failures in the last 2
 ## Devices
 Every PC whose agent has contacted the server. A device is *online* when it was heard from in the last 90 seconds (an agent running a long job still counts, because progress reports act as a heartbeat).
 
+**Deleting a device**: the *Delete* button at the end of a row removes the device for good. A dialog first shows what will go: the number of plans, backups and job-history entries, and the space the backups use on the server. You must type the device's host name to confirm. The deletion removes the device, its plans, its jobs and backups (records and files), including its whole `backups/<HOSTNAME>/` folder (VHDX images, disk images of full machine backups). It cannot be undone. It is refused while one of the device's jobs is running or being finished (cancel it on the Jobs page first). If some files cannot be deleted (for example an image still mounted), the device and its remaining backups are kept and the error is shown. If the agent is still installed and running on the PC, it registers again as a new, empty device on its next contact: uninstall the agent first (`Uninstall-Agent.ps1`).
+
 ## Backup plans
 A plan says what to back up on one device, and when.
 
