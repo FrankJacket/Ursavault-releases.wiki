@@ -26,7 +26,7 @@ The images are ordinary files. On Windows, double-click one to mount it, or:
 Mount-DiskImage -ImagePath <file.vhdx> -Access ReadOnly
 ```
 
-On Linux: `qemu-nbd --read-only --connect=/dev/nbd0 <file>` then `mount -o ro /dev/nbd0p1 /mnt`. This means your data is never locked inside BearBackup.
+On Linux: `qemu-nbd --read-only --connect=/dev/nbd0 <file>` then `mount -o ro /dev/nbd0p1 /mnt`. This means your data is never locked inside Ursavault.
 
 ## What is not backed up
 - Files that are locked or unreadable at the time are skipped and counted in the job message.

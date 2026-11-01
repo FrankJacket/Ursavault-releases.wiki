@@ -1,4 +1,4 @@
-**BearBackup**
+**Ursavault**
 
 - [Home](Home)
 - [Quick start](Quick-Start)
@@ -10,4 +10,4 @@
 - [Security](Security)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 
-[Downloads](https://github.com/FrankJacket/BearBackup-releases/releases)
+[Downloads](https://github.com/FrankJacket/Ursavault-releases/releases)

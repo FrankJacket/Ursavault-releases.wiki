@@ -1,13 +1,13 @@
 # Troubleshooting and FAQ
 
 ## The PC does not appear under Devices
-- Check `ServerUrl` and `EnrollmentKey` in `C:\Program Files\BearBackupAgent\appsettings.json`, then restart the **BearBackupAgent** service.
+- Check `ServerUrl` and `EnrollmentKey` in `C:\Program Files\UrsavaultAgent\appsettings.json`, then restart the **UrsavaultAgent** service.
 - Open the server address in a browser on that PC. If it fails, the problem is the network or the firewall of the server.
 - A wrong key makes the server refuse the agent (HTTP 401).
-- The agent's log is in the Windows event log, or run `BearBackupAgent.exe` in a console to see it.
+- The agent's log is in the Windows event log, or run `UrsavaultAgent.exe` in a console to see it.
 
 ## The server container does not start, or says `DataDir` is not writable
-The container runs as user 1654. The folder mounted on `/data` must be writable by it: `sudo chown -R 1654:1654 <folder>`. Check with `docker logs bearbackup`. With `docker run`, a `-v` option is needed for any path you use as `DataDir`.
+The container runs as user 1654. The folder mounted on `/data` must be writable by it: `sudo chown -R 1654:1654 <folder>`. Check with `docker logs ursavault`. With `docker run`, a `-v` option is needed for any path you use as `DataDir`.
 
 ## A backup fails
 Open **Jobs** and read the message of the failed job.
@@ -22,7 +22,7 @@ Read the timings in the job message. A first backup sends everything; later ones
 ## Can I stop a backup?
 Yes, from the **Jobs** page or the taskbar tool. See [Using the web interface](Using-the-Web-Interface).
 
-## Can I lose my backups if BearBackup disappears?
+## Can I lose my backups if Ursavault disappears?
 No. Each backup is a standard VHDX image of an NTFS volume that Windows (or Linux) can open directly. See [How backups work](How-Backups-Work).
 
 ## Does it work on Linux or macOS?
@@ -41,4 +41,4 @@ The programs are not code-signed. Click *More info*, then *Run anyway*, after ch
 Update the **server first**, then the agents. See [Server installation](Server-Installation) and [Agent installation](Agent-Installation).
 
 ## Where do I report a problem?
-Open an issue on the [releases repository](https://github.com/FrankJacket/BearBackup-releases/issues) and include the job message and the version.
+Open an issue on the [releases repository](https://github.com/FrankJacket/Ursavault-releases/issues) and include the job message and the version.

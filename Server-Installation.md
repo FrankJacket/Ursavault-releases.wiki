@@ -5,10 +5,10 @@ The server is a Linux container. It runs the web interface and the API used by t
 ## Run it
 
 ```bash
-docker volume create bearbackup-data
-docker run -d --name bearbackup --restart unless-stopped -p 5080:5080 \
+docker volume create ursavault-data
+docker run -d --name ursavault --restart unless-stopped -p 5080:5080 \
   -e EnrollmentKey=<long random value> -e TZ=America/Toronto \
-  -v bearbackup-data:/data ghcr.io/frankjacket/bearbackup-server:latest
+  -v ursavault-data:/data ghcr.io/frankjacket/ursavault-server:latest
 ```
 
 Open `http://<docker host>:5080`.
@@ -28,8 +28,8 @@ Settings are environment variables.
 - To use a folder of the host instead of a named volume (a NAS share, for example), the container runs as user **1654**, who must be able to write there:
 
   ```bash
-  sudo chown -R 1654:1654 /srv/bearbackup
-  docker run ... -v /srv/bearbackup:/data ...
+  sudo chown -R 1654:1654 /srv/ursavault
+  docker run ... -v /srv/ursavault:/data ...
   ```
 
   On NFS or SMB shares the permissions come from the share. As a test, add `--user 0` to run as root.
@@ -44,20 +44,20 @@ Create a `.env` file next to a `compose.yaml` that runs the image, and keep the 
 
 ```yaml
 services:
-  bearbackup:
-    image: ghcr.io/frankjacket/bearbackup-server:latest
-    container_name: bearbackup
+  ursavault:
+    image: ghcr.io/frankjacket/ursavault-server:latest
+    container_name: ursavault
     restart: unless-stopped
     ports: ["5080:5080"]
     environment:
       EnrollmentKey: ${ENROLLMENT_KEY:?Set ENROLLMENT_KEY in the .env file}
       TZ: ${TZ:-America/Toronto}
     volumes:
-      - bearbackup-data:/data
-      - bearbackup-keys:/home/app/.aspnet/DataProtection-Keys
+      - ursavault-data:/data
+      - ursavault-keys:/home/app/.aspnet/DataProtection-Keys
 volumes:
-  bearbackup-data:
-  bearbackup-keys:
+  ursavault-data:
+  ursavault-keys:
 ```
 
 The second volume keeps the web sessions valid across restarts.
@@ -66,8 +66,8 @@ The second volume keeps the web sessions valid across restarts.
 Update the **server before the agents**: a new agent can use features an older server does not have.
 
 ```bash
-docker pull ghcr.io/frankjacket/bearbackup-server:latest
-docker rm -f bearbackup
+docker pull ghcr.io/frankjacket/ursavault-server:latest
+docker rm -f ursavault
 # run the same docker run command again: the data is in the volume
 ```
 

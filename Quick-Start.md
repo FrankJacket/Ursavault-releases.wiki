@@ -6,15 +6,15 @@ You need a machine that runs Docker (the server) and a Windows PC to protect (64
 Pick a long random value for the enrollment key. Every agent will use the same one.
 
 ```bash
-docker run -d --name bearbackup --restart unless-stopped -p 5080:5080 \
+docker run -d --name ursavault --restart unless-stopped -p 5080:5080 \
   -e EnrollmentKey=<long random value> -e TZ=America/Toronto \
-  -v bearbackup-data:/data ghcr.io/frankjacket/bearbackup-server:latest
+  -v ursavault-data:/data ghcr.io/frankjacket/ursavault-server:latest
 ```
 
 Open `http://<docker host>:5080`. The dashboard appears. See [Server installation](Server-Installation) for the options.
 
 ## 2. Install the agent on the PC
-Download `BearBackup-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/BearBackup-releases/releases), check the zip, unzip it, then run in an **elevated PowerShell**:
+Download `Ursavault-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases), check the zip, unzip it, then run in an **elevated PowerShell**:
 
 ```powershell
 .\Install-Agent.ps1 -ServerUrl http://<server>:5080 -EnrollmentKey '<the same key>'

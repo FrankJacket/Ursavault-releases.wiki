@@ -3,11 +3,11 @@
 The agent is a Windows service that runs on each PC you want to protect. It only makes **outbound** connections to the server, so nothing has to be opened on the PC's firewall. Windows 10/11 64-bit.
 
 ## Install
-1. Download `BearBackup-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/BearBackup-releases/releases).
+1. Download `Ursavault-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases).
 2. Check the zip:
 
    ```powershell
-   Get-FileHash .\BearBackup-Agent-<version>-win-x64.zip -Algorithm SHA256
+   Get-FileHash .\Ursavault-Agent-<version>-win-x64.zip -Algorithm SHA256
    ```
 
    The value must be the one in `SHA256SUMS.txt`.
@@ -17,7 +17,7 @@ The agent is a Windows service that runs on each PC you want to protect. It only
    .\Install-Agent.ps1 -ServerUrl http://<server>:5080 -EnrollmentKey '<key>'
    ```
 
-   The script copies the files to `C:\Program Files\BearBackupAgent` (add `-InstallDir` to change it), writes the server address and the key in `appsettings.json`, creates and starts the **BearBackupAgent** service, and starts the taskbar tool at every logon.
+   The script copies the files to `C:\Program Files\UrsavaultAgent` (add `-InstallDir` to change it), writes the server address and the key in `appsettings.json`, creates and starts the **UrsavaultAgent** service, and starts the taskbar tool at every logon.
 
 The programs are not code-signed, so Windows SmartScreen may warn on the first run ("More info" then "Run anyway").
 
@@ -26,7 +26,7 @@ The PC shows up under **Devices** in the web interface within a minute. It is id
 ## What the agent does
 - The service runs as **LocalSystem**, so it can read every user's folders.
 - It asks the server for work every 15 seconds. The server hands out backup and restore jobs.
-- It keeps a small local database, `C:\ProgramData\BearBackupAgent\agent.db`, with the fingerprint (hash) of each file already backed up. Unchanged files are not read again.
+- It keeps a small local database, `C:\ProgramData\UrsavaultAgent\agent.db`, with the fingerprint (hash) of each file already backed up. Unchanged files are not read again.
 
 ## Settings
 `appsettings.json`, in the install folder (restart the service after a change):
@@ -40,7 +40,7 @@ The PC shows up under **Devices** in the web interface within a minute. It is id
 | `UploadThreads` | 4 | Requests sent at the same time (1 to 16). |
 
 ## The taskbar tool
-`BearBackupTray` shows a round icon in the notification area:
+`UrsavaultTray` shows a round icon in the notification area:
 
 | Colour | Meaning |
 |---|---|
@@ -61,4 +61,4 @@ From the unzipped folder, in an elevated PowerShell:
 .\Uninstall-Agent.ps1
 ```
 
-It stops and deletes the service, stops the tray tool, removes its start-up entry and the install folder. The local database in `C:\ProgramData\BearBackupAgent` is kept; add `-RemoveData` to delete it too. The backups stored on the server are not touched (delete them from the **Restore** page).
+It stops and deletes the service, stops the tray tool, removes its start-up entry and the install folder. The local database in `C:\ProgramData\UrsavaultAgent` is kept; add `-RemoveData` to delete it too. The backups stored on the server are not touched (delete them from the **Restore** page).
