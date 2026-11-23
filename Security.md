@@ -14,7 +14,14 @@ There are no user accounts for the agents: every request carries the PC's **host
 - The agent only makes outbound connections. Nothing is opened on the PCs.
 
 ## The web interface
-The web interface has **no login**: anyone who can reach port 5080 can see and change everything. Do not expose it to the internet. Restrict it to your network, a VPN, or a reverse proxy that asks for authentication.
+The web interface is protected by a **single administrator account**.
+
+- On the first visit, a setup page asks you to create the administrator (user name and a password of at least 10 characters). Until the account exists, anyone who can reach the console can create it: do this right after starting the server.
+- Passwords are stored as salted PBKDF2 hashes. After 5 wrong attempts from the same address, sign-in is blocked for 10 minutes.
+- Change the password from the account menu (top right). All sessions, including the current one, are then closed.
+- **Forgot the password?** Stop the server, delete the administrator from the database (`sqlite3 backup.db "DELETE FROM Admin"`, in the data folder), start it again and repeat the setup.
+- The agents and the recovery keys are not affected: they keep using the enrollment key.
+- The sign-in is not encrypted over plain HTTP. Outside a trusted network, use HTTPS (see above) and do not expose the console to the internet without a VPN or a reverse proxy.
 
 ## Your data
 - Backups are stored **unencrypted** in VHDX images. Protect the server's disk (disk encryption, access rights) and its backups.
