@@ -1,6 +1,6 @@
 # Server installation
 
-The server is a Linux container. It runs the web interface and the API used by the agents. It listens on port **5080**.
+The server is a Linux container, for x64 and 64-bit ARM (ARM64) hosts: Docker picks the right one. 32-bit ARM is not supported. It runs the web interface and the API used by the agents. It listens on port **5080**.
 
 ## Run it
 
