@@ -20,7 +20,7 @@ Settings are environment variables.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `EnrollmentKey` | placeholder | The key shared by the server, the agents and the recovery keys. **Always set it** to a long random value: anyone who knows it can use the server. |
+| `EnrollmentKey` | placeholder | The key shared by the server, the agents and the recovery keys. **You must set it** to a long random value: while it is empty or still the placeholder `<long random value>`, the server refuses every agent and recovery key, and the web interface says so. Anyone who knows the key can use the server. |
 | `DataDir` | `/data` | Where the catalog (`backup.db`) and the backup images are stored. |
 | `TZ` | `America/Toronto` | Time zone of the schedules (they use the server's local time). |
 | `ASPNETCORE_HTTP_PORTS` | `5080` | Port inside the container. |

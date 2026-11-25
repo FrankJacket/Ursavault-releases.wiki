@@ -4,6 +4,7 @@
 - Check `ServerUrl` and `EnrollmentKey` in `C:\Program Files\UrsavaultAgent\appsettings.json`, then restart the **UrsavaultAgent** service.
 - Open the server address in a browser on that PC. If it fails, the problem is the network or the firewall of the server.
 - A wrong key makes the server refuse the agent (HTTP 401).
+- If the web interface says "No enrollment key is set", the server refuses every agent: set `EnrollmentKey` on the server (a value other than the placeholder `<long random value>`), restart it, and use the same key in the agents.
 - The agent's log is in the Windows event log, or run `UrsavaultAgent.exe` in a console to see it.
 
 ## The server container does not start, or says `DataDir` is not writable
