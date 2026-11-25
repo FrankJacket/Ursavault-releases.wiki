@@ -6,7 +6,9 @@ The menu has five pages: **Dashboard**, **Devices**, **Backup plans**, **Jobs** 
 Devices online, number of plans, jobs queued and running, failures in the last 24 hours, and the space used by the backups.
 
 ## Devices
-Every PC whose agent has contacted the server. A device is *online* when it was heard from in the last 90 seconds (an agent running a long job still counts, because progress reports act as a heartbeat).
+**Windows agent** (top of the page): downloads the agent kept by the server, with the command that installs it. The server looks for a new agent version once a day at 01:00 (server time, see `TZ`), and at start-up only while it has none.
+
+Below, every PC whose agent has contacted the server, with its agent version. When the server has a newer agent, **Upgrade to ...** queues the upgrade of that device (see [Agent installation](Agent-Installation#update)). A device is *online* when it was heard from in the last 90 seconds (an agent running a long job still counts, because progress reports act as a heartbeat).
 
 **Deleting a device**: the *Delete* button at the end of a row removes the device for good. A dialog first shows what will go: the number of plans, backups and job-history entries, and the space the backups use on the server. You must type the device's host name to confirm. The deletion removes the device, its plans, its jobs and backups (records and files), including its whole `backups/<HOSTNAME>/` folder (VHDX images, disk images of full machine backups). It cannot be undone. It is refused while one of the device's jobs is running or being finished (cancel it on the Jobs page first). If some files cannot be deleted (for example an image still mounted), the device and its remaining backups are kept and the error is shown. If the agent is still installed and running on the PC, it registers again as a new, empty device on its next contact: uninstall the agent first (`Uninstall-Agent.ps1`).
 

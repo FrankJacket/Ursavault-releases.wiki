@@ -13,6 +13,8 @@ docker run -d --name ursavault --restart unless-stopped -p 5080:5080 \
 
 Open `http://<docker host>:5080`.
 
+The server needs outbound HTTPS access to `api.github.com` and `github.com` to fetch the Windows agent it offers (at start-up while it has none, then daily at 01:00). Without it everything else works, and the agent is installed from a zip you download yourself.
+
 ### Settings
 Settings are environment variables.
 

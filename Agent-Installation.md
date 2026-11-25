@@ -3,8 +3,9 @@
 The agent is a Windows service that runs on each PC you want to protect. It only makes **outbound** connections to the server, so nothing has to be opened on the PC's firewall. Windows 10/11 64-bit.
 
 ## Install
-1. Download `Ursavault-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases).
-2. Check the zip:
+1. Download the agent from your server: page **Devices**, button **Download version ...**. The server fetches the newest agent by itself and checks the publisher's signature.
+   You can also download `Ursavault-Agent-<version>-win-x64.zip` and `SHA256SUMS.txt` from the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases) (releases named *Windows agent*).
+2. If you took it from GitHub, check the zip:
 
    ```powershell
    Get-FileHash .\Ursavault-Agent-<version>-win-x64.zip -Algorithm SHA256
@@ -52,7 +53,14 @@ The PC shows up under **Devices** in the web interface within a minute. It is id
 Hover for a one-line status, double-click for the details window (current file, progress bar, speed, time left). Right-click to **pause or resume** the job, **cancel the backup** (after a confirmation) or start, stop and restart the service (Windows asks for permission for the service actions). Stopping the service aborts the running job.
 
 ## Update
-Download the new zip and run `Install-Agent.ps1` again with the same parameters: it replaces the service and the files. Update the server first.
+**From the console** (agents 1.3.0 and newer): on the **Devices** page, click **Upgrade to ...** next to the device. Nothing is upgraded by itself, and there is no upgrade command on the PC.
+
+- The upgrade is a job: a device that is busy finishes its backup first, and an offline device upgrades when it comes back.
+- The agent downloads the package from **your server** (the PC needs no access to GitHub). It installs it only if it carries the publisher's signature and is newer than the installed version.
+- `appsettings.json` and the local database are kept. If the new service does not stay running, the previous version is restored. The details are in `update\update.log`, in the agent's install folder.
+- The taskbar tool restarts by itself once the service is upgraded.
+
+**Older agents** (before 1.3.0) show *unknown (old agent)*: install the new version by hand **once**. Download the zip and run `Install-Agent.ps1` again with the same parameters: it replaces the service and the files.
 
 ## Uninstall
 From the unzipped folder, in an elevated PowerShell:

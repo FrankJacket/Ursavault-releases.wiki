@@ -28,5 +28,10 @@ The web interface is protected by a **single administrator account**.
 - Content is verified with SHA-256 while it is received, so corrupted or altered uploads are not stored.
 - The taskbar tool talks to the service over a local pipe that any signed-in user of the PC can read and use to pause, resume or cancel a backup.
 
+## Agent upgrades
+An upgrade started from the console makes every PC run a new program as **LocalSystem**. The agent therefore accepts only a package **signed by the publisher** (ECDSA key kept outside the source and the servers; the public key is built into the agent) and **newer** than the installed one. Through an upgrade, a modified download, a compromised server or someone on the network cannot make an agent install another program, or an older version. This protects upgrades only: the server still decides what the agent backs up and where it restores files, so protect the server and use HTTPS. The server checks the same signature before it offers a package.
+
+This signature is not Windows code signing: SmartScreen still does not know the programs. A first installation is only as trustworthy as where you took the zip from.
+
 ## Downloads
 Verify the agent zip with `SHA256SUMS.txt` before installing it. The programs are not code-signed, so Windows SmartScreen shows a warning on the first run.
