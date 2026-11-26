@@ -5,10 +5,14 @@ You need a machine that runs Docker (the server) and a Windows PC to protect (64
 ## 1. Start the server
 Pick a long random value for the enrollment key. Every agent will use the same one.
 
+Choose a folder of the Docker host for the backups. **It must be mounted on `/data` (a bind mount): do not use a Docker named volume**, which is unstable with Ursavault. Replace `<data folder>` below with its absolute path, for example `/srv/ursavault`. The container runs as user 1654, who must be able to write there.
+
 ```bash
+sudo mkdir -p "<data folder>"
+sudo chown -R 1654:1654 "<data folder>"
 docker run -d --name ursavault --restart unless-stopped -p 5080:5080 \
   -e EnrollmentKey=<long random value> -e TZ=America/Toronto \
-  -v ursavault-data:/data ghcr.io/frankjacket/ursavault-server:latest
+  -v "<data folder>:/data" ghcr.io/frankjacket/ursavault-server:latest
 ```
 
 Open `http://<docker host>:5080`. The dashboard appears. See [Server installation](Server-Installation) for the options.

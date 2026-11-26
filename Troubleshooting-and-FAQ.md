@@ -8,7 +8,7 @@
 - The agent's log is in the Windows event log, or run `UrsavaultAgent.exe` in a console to see it.
 
 ## The server container does not start, or says `DataDir` is not writable
-The container runs as user 1654. The folder mounted on `/data` must be writable by it: `sudo chown -R 1654:1654 <folder>`. Check with `docker logs ursavault`. With `docker run`, a `-v` option is needed for any path you use as `DataDir`.
+The container runs as user 1654. `/data` must be a folder of the host mounted into the container (not a [named volume](Server-Installation#data-folder)), writable by that user: `sudo chown -R 1654:1654 "<data folder>"`. Check with `docker logs ursavault`. With `docker run`, a `-v` option is needed for any path you use as `DataDir`.
 
 ## A backup fails
 Open **Jobs** and read the message of the failed job.

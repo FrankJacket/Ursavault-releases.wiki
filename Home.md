@@ -24,7 +24,7 @@ Ursavault backs up Windows PCs to a server you own. A **server** (a Docker conta
 | Fix a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
 
 ## Downloads
-The latest agent (Windows x64) and its checksum file are on the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases). The server is a Docker image for x64 and ARM64: `ghcr.io/frankjacket/ursavault-server`.
+The latest agent (Windows x64) and its checksum file are on the [Releases page](https://github.com/FrankJacket/Ursavault-releases/releases). The server is a Docker image for x64 and ARM64: `ghcr.io/frankjacket/ursavault-server`, also on Docker Hub as `frankjacket/ursavault-server`.
 
 ## License
 Apache License 2.0.
